@@ -1,0 +1,109 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            font-family: 'Poppins', sans-serif;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            min-height: 100vh;
+        }
+        .heading {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+        form input[type="text"] {
+            padding: 10px;
+            width: 250px;
+            border: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        form button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #ff9800;
+            color: #fff;
+            cursor: pointer;
+        }
+        .weather {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .left, .right {
+            margin: 20px;
+        }
+        .temp {
+            font-size: 4rem;
+            margin: 0;
+        }
+        .city {
+            font-size: 2rem;
+            margin: 10px 0 0;
+        }
+        .icon img {
+            max-width: 120px;
+        }
+        .condition p {
+            margin: 5px 0;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+
+<body style="background-image: url('{% if exception_occurred %}https://images.pexels.com/photos/3008509/pexels-photo-3008509.jpeg?auto=compress&cs=tinysrgb&w=1600{% else %}{{ image_url }}{% endif %}');">
+    <div class="container">
+        <h1 class="heading">Weather App</h1>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="city" placeholder="Enter City">
+            <button type="submit">Search</button>
+        </form>
+
+        <div class="weather">
+            <div class="left">
+                <h2 class="temp">{{ temp }}&#176; C</h2>
+                <h2 class="city">{{ city }}</h2>
+            </div>
+            <div class="right">
+                <div class="icon">
+                    <img src="http://openweathermap.org/img/w/{{ icon }}.png" alt="Weather Icon">
+                </div>
+                <div class="condition">
+                    <p>{{ description }}</p>
+                    <p>{{ day }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if exception_occurred %}
+    <script>
+        window.onload = function() {
+            alert("City information is not available in the Weather API. Showing default city and image.");
+        }
+    </script>
+    {% endif %}
+</body>
+</html>
